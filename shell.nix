@@ -10,7 +10,9 @@ in
 pkgs.mkShell {
   src = null;
   inputsFrom = [
-    package
+    (package.overrideAttrs (_: {
+      nativeCheckInputs = [ ];
+    }))
   ];
   packages = with pkgs; [
     clippy
@@ -19,4 +21,8 @@ pkgs.mkShell {
     rust-analyzer
   ];
   RUST_BACKTRACE = "full";
+
+  shellHook = ''
+    if ! command -v jj; then export PATH="${pkgs.jujutsu}/bin:$PATH"; fi
+  '';
 }
